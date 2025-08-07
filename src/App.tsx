@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from 'react';
 import { Loader2 } from 'lucide-react';
 
@@ -42,6 +42,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/JobsPage" element={<Navigate to="/jobs" replace />} />
             <Route path="/job/:id" element={<JobDetailPage />} />
             <Route path="/companies" element={<CompaniesPage />} />
             <Route path="/about" element={<AboutPage />} />
