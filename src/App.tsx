@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,6 +10,8 @@ import { Loader2 } from 'lucide-react';
 const Index = lazy(() => import("./pages/Index" /* webpackChunkName: "index-page" */));
 const JobsPage = lazy(() => import("./pages/JobsPage" /* webpackChunkName: "jobs-page" */));
 const JobDetailPage = lazy(() => import("./pages/JobDetailPage" /* webpackChunkName: "job-detail-page" */));
+const CompaniesPage = lazy(() => import("./pages/CompaniesPage" /* webpackChunkName: "companies-page" */));
+const AboutPage = lazy(() => import("./pages/AboutPage" /* webpackChunkName: "about-page" */));
 const NotFound = lazy(() => import("./pages/NotFound" /* webpackChunkName: "not-found-page" */));
 
 // Improved loading component with better visual feedback
@@ -42,6 +43,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/job/:id" element={<JobDetailPage />} />
+            <Route path="/companies" element={<CompaniesPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
